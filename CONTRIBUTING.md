@@ -189,7 +189,7 @@ These live in a workspace, not in the root `package.json`. Run them with `yarn w
 - `build:example:android-consumer:rock` - consumes `apps/RockApp` (`assembleRockRelease`)
 - `build:example:android-consumer:expo58` - consumes `apps/ExpoApp58` (`assembleExpo58Release`)
 - `build:example:android-consumer:expo57` - consumes `apps/ExpoApp57` (`assembleExpo57Release`)
-- `build:example:android-consumer:expo` - alias for `build:example:android-consumer:expo57`
+- `build:example:android-consumer:expo` - alias for `build:example:android-consumer:expo58`
 - `build:example:android-consumer:expopreview` - consumes the Expo preview app (`assembleExpopreviewRelease`)
 
 `apps/AppleApp` (`@callstack/brownfield-example-ios-app`), each copies the XCFrameworks with `prepareXCFrameworks.js` and runs `xcodebuild`:
@@ -198,7 +198,7 @@ These live in a workspace, not in the root `package.json`. Run them with `yarn w
 - `build:example:ios-consumer:rock` - consumes `RockApp`, scheme **Brownfield Apple App Rock** (`Release Rock`)
 - `build:example:ios-consumer:expo58` - consumes `ExpoApp58`, scheme **Brownfield Apple App Expo 58** (`Release`)
 - `build:example:ios-consumer:expo57` - consumes `ExpoApp57`, scheme **Brownfield Apple App Expo 57** (`Release`)
-- `build:example:ios-consumer:expo` - alias for `build:example:ios-consumer:expo57`
+- `build:example:ios-consumer:expo` - alias for `build:example:ios-consumer:expo58`
 - `build:example:ios-consumer:expopreview` - consumes `ExpoAppPreview`, scheme **Brownfield Apple App Expo Preview** (`Release`)
 
 `gradle-plugins/react` (`@callstack/brownfield-gradle-plugin-react`):
@@ -225,13 +225,13 @@ There are 2 brownfield host apps.
 > Each of the scripts below requires you to **first** package the consumed RN application with `yarn brownfield:package:ios`, e.g. `cd apps/ExpoApp58 && yarn brownfield:package:ios`.
 
 - `apps/AndroidApp` - for Android
-  - `build:example:android-consumer:expo58` - consumes Expo 58
-  - `build:example:android-consumer:expo57` (or `expo`) - consumes Expo 57
+  - `build:example:android-consumer:expo58` (or `expo`) - consumes Expo 58
+  - `build:example:android-consumer:expo57` - consumes Expo 57
   - `build:example:android-consumer:vanilla` - consumes the vanilla `RNApp`
   - `build:example:android-consumer:rock` - consumes `RockApp`
 - `apps/AppleApp` - for Apple (one Xcode target per consumed RN app, each with its own shared scheme)
-  - `build:example:ios-consumer:expo58` — target `Brownfield Apple App (ExpoApp58)`, scheme **Brownfield Apple App Expo 58**
-  - `build:example:ios-consumer:expo57` (or `expo`) — target `Brownfield Apple App (ExpoApp57)`, scheme **Brownfield Apple App Expo 57**
+  - `build:example:ios-consumer:expo58` (or `expo`) — target `Brownfield Apple App (ExpoApp58)`, scheme **Brownfield Apple App Expo 58**
+  - `build:example:ios-consumer:expo57` — target `Brownfield Apple App (ExpoApp57)`, scheme **Brownfield Apple App Expo 57**
   - `build:example:ios-consumer:vanilla` — target `Brownfield Apple App (RNApp)`, scheme **Brownfield Apple App Vanilla**
   - `build:example:ios-consumer:rock` — target `Brownfield Apple App (RNApp)`, scheme **Brownfield Apple App Rock**
 

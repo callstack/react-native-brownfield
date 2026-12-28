@@ -29,6 +29,8 @@
 		61591FFA2FF3E41C00BEFE92 /* SDWebImageAVIFCoder.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 61591FF42FF3E41C00BEFE92 /* SDWebImageAVIFCoder.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		61591FFC2FF3E43500BEFE92 /* libavif.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 61591FFB2FF3E43500BEFE92 /* libavif.xcframework */; };
 		61591FFD2FF3E43500BEFE92 /* libavif.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 61591FFB2FF3E43500BEFE92 /* libavif.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		DA1D0001A0B1C2D3E4F50602 /* libdav1d.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA1D0001A0B1C2D3E4F50601 /* libdav1d.xcframework */; };
+		DA1D0001A0B1C2D3E4F50603 /* libdav1d.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DA1D0001A0B1C2D3E4F50601 /* libdav1d.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		618F4DA02FF7C09F00A719EB /* BrownfieldLib.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 79B1D9992FB4A61400A5F42B /* BrownfieldLib.xcframework */; };
 		618F4DA12FF7C09F00A719EB /* BrownfieldLib.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 79B1D9992FB4A61400A5F42B /* BrownfieldLib.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		618F4DA22FF7C09F00A719EB /* BrownfieldNavigation.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 79B1D99A2FB4A61400A5F42B /* BrownfieldNavigation.xcframework */; };
@@ -193,6 +195,7 @@
 				79B8BEAA2FB8000000B94C6F /* BrownfieldNavigation.xcframework in Embed Frameworks */,
 				61591FE52FF3DC2100BEFE92 /* ExpoModulesCore.xcframework in Embed Frameworks */,
 				61591FFD2FF3E43500BEFE92 /* libavif.xcframework in Embed Frameworks */,
+				DA1D0001A0B1C2D3E4F50603 /* libdav1d.xcframework in Embed Frameworks */,
 				61591FDC2FF399EC00BEFE92 /* ExpoModulesJSI.xcframework in Embed Frameworks */,
 				61591FF82FF3E41C00BEFE92 /* SDWebImageWebPCoder.xcframework in Embed Frameworks */,
 				79B8BEAB2FB8000000B94C6F /* hermesvm.xcframework in Embed Frameworks */,
@@ -247,6 +250,7 @@
 		61591FF32FF3E41C00BEFE92 /* SDWebImageWebPCoder.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDWebImageWebPCoder.xcframework; path = "../ExpoApp58/node_modules/expo-image/prebuilds/spm-deps/SDWebImageWebPCoder/debug/SDWebImageWebPCoder.xcframework"; sourceTree = "<group>"; };
 		61591FF42FF3E41C00BEFE92 /* SDWebImageAVIFCoder.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDWebImageAVIFCoder.xcframework; path = "../ExpoApp58/node_modules/expo-image/prebuilds/spm-deps/SDWebImageAVIFCoder/debug/SDWebImageAVIFCoder.xcframework"; sourceTree = "<group>"; };
 		61591FFB2FF3E43500BEFE92 /* libavif.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libavif.xcframework; path = "../ExpoApp58/node_modules/expo-image/prebuilds/spm-deps/libavif/debug/libavif.xcframework"; sourceTree = "<group>"; };
+		DA1D0001A0B1C2D3E4F50601 /* libdav1d.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libdav1d.xcframework; path = "../ExpoApp58/node_modules/expo-image/prebuilds/spm-deps/libdav1d/debug/libdav1d.xcframework"; sourceTree = "<group>"; };
 		617FBE3E2FF7AA9D00348DD8 /* Brownfield Apple App (ExpoApp57).app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Brownfield Apple App (ExpoApp57).app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		618F4DBB2FF7C09F00A719EB /* libavif.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libavif.xcframework; path = "../ExpoApp57/node_modules/expo-image/prebuilds/spm-deps/libavif/release/libavif.xcframework"; sourceTree = "<group>"; };
 		618F4DBC2FF7C09F00A719EB /* SDWebImageSVGCoder.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDWebImageSVGCoder.xcframework; path = "../ExpoApp57/node_modules/expo-image/prebuilds/spm-deps/SDWebImageSVGCoder/release/SDWebImageSVGCoder.xcframework"; sourceTree = "<group>"; };
@@ -327,6 +331,7 @@
 				79B8BEA32FB8000000B94C6F /* hermesvm.xcframework in Frameworks */,
 				61591FE42FF3DC2100BEFE92 /* ExpoModulesCore.xcframework in Frameworks */,
 				61591FFC2FF3E43500BEFE92 /* libavif.xcframework in Frameworks */,
+				DA1D0001A0B1C2D3E4F50602 /* libdav1d.xcframework in Frameworks */,
 				61591FDB2FF399EC00BEFE92 /* ExpoModulesJSI.xcframework in Frameworks */,
 				61591FF72FF3E41C00BEFE92 /* SDWebImageWebPCoder.xcframework in Frameworks */,
 				79B8BEA42FB8000000B94C6F /* ReactBrownfield.xcframework in Frameworks */,
@@ -370,6 +375,7 @@
 			isa = PBXGroup;
 			children = (
 				61591FFB2FF3E43500BEFE92 /* libavif.xcframework */,
+				DA1D0001A0B1C2D3E4F50601 /* libdav1d.xcframework */,
 				61591FF42FF3E41C00BEFE92 /* SDWebImageAVIFCoder.xcframework */,
 				618F4DBD2FF7C09F00A719EB /* SDWebImage.xcframework */,
 				618F4DBF2FF7C09F00A719EB /* SDWebImageAVIFCoder.xcframework */,
