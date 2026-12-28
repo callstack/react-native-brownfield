@@ -9,6 +9,7 @@ import {
 import {
   ALL_EXPO_SUPPORT_XCFRAMEWORK_NAMES,
   getExpoSupportXcframeworkNames,
+  OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES,
 } from './emitExpoSupportXcframeworks.js';
 
 type CreateLocalSpmPackageOptions = {
@@ -32,6 +33,7 @@ const RESERVED_FRAMEWORK_NAMES = new Set([
   'React',
   'ReactNativeDependencies',
   ...ALL_EXPO_SUPPORT_XCFRAMEWORK_NAMES,
+  ...OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES,
 ]);
 
 const SWIFT_TARGET_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
