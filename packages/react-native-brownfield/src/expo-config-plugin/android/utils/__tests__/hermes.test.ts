@@ -170,6 +170,30 @@ HERMES_V1_VERSION_NAME=250829098.0.10
     );
   });
 
+  it('reads the Hermes version from a react-native hoisted to the monorepo root', () => {
+    const monorepoRoot = createProjectRootWithVersionProperties(
+      'HERMES_VERSION_NAME=260318099.0.9\n'
+    );
+    fs.writeFileSync(
+      path.join(monorepoRoot, 'node_modules', 'react-native', 'package.json'),
+      JSON.stringify({ name: 'react-native', version: '0.89.1' }),
+      'utf8'
+    );
+    const projectRoot = path.join(monorepoRoot, 'apps', 'app');
+    fs.mkdirSync(projectRoot, { recursive: true });
+    fs.writeFileSync(
+      path.join(projectRoot, 'package.json'),
+      JSON.stringify({ name: 'app' }),
+      'utf8'
+    );
+
+    expect(getHermesArtifact('0.89.1', projectRoot)).toEqual({
+      groupId: 'com.facebook.hermes',
+      artifactId: 'hermes-android',
+      version: '260318099.0.9',
+    });
+  });
+
   function createProjectRootWithVersionProperties(contents: string): string {
     const projectRoot = fs.mkdtempSync(
       path.join(os.tmpdir(), 'brownfield-rn-')

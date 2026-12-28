@@ -1,4 +1,5 @@
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 
 import { Logger } from '../../logging';
@@ -31,6 +32,22 @@ function parseVersionProperties(contents: string): Record<string, string> {
     }, {});
 }
 
+/**
+ * Finds the installed react-native package the way Node resolves it from the
+ * app, so a react-native hoisted to a monorepo root is found too.
+ */
+function resolveReactNativeDirectory(projectRoot: string): string {
+  try {
+    return path.dirname(
+      createRequire(path.join(projectRoot, 'package.json')).resolve(
+        'react-native/package.json'
+      )
+    );
+  } catch {
+    return path.join(projectRoot, 'node_modules', 'react-native');
+  }
+}
+
 function resolveHermesArtifactFromInstalledReactNative(
   projectRoot?: string
 ): HermesArtifact | null {
@@ -39,9 +56,7 @@ function resolveHermesArtifactFromInstalledReactNative(
   }
 
   const versionPropertiesPath = path.join(
-    projectRoot,
-    'node_modules',
-    'react-native',
+    resolveReactNativeDirectory(projectRoot),
     'sdks',
     'hermes-engine',
     'version.properties'
