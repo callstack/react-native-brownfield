@@ -47,6 +47,11 @@
       "types": "./dist/expoPluginConfig.d.ts",
       "default": "./dist/expoPluginConfig.js"
     },
+    "./community-cli-config": {
+      "source": "./src/communityCliConfig.ts",
+      "types": "./dist/communityCliConfig.d.ts",
+      "default": "./dist/communityCliConfig.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -80,14 +85,12 @@
   "publishConfig": {
     "access": "public"
   },
-  "peerDependencies": {
-    "@react-native-community/cli-config": "*",
-    "@react-native-community/cli-config-android": "*"
-  },
   "dependencies": {
     "@expo/config": "^12.0.13",
-    "@react-native-community/cli-config": "^20.0.0",
-    "@react-native-community/cli-config-android": "^20.0.0",
+    "@react-native-community/cli-config": "^21.1.2",
+    "@react-native-community/cli-config-android": "^21.1.2",
+    "@react-native-community/cli-config-apple": "^21.1.2",
+    "@react-native-community/cli-types": "^21.1.2",
     "@rock-js/platform-android": "^0.15.4",
     "@rock-js/platform-apple-helpers": "^0.15.4",
     "@rock-js/plugin-brownfield-android": "^0.15.4",
@@ -103,7 +106,6 @@
     "@babel/core": "^7.29.6",
     "@babel/preset-env": "^7.28.5",
     "@babel/preset-typescript": "^7.28.5",
-    "@react-native-community/cli-types": "^20.0.0",
     "@react-native/babel-preset": "0.82.1",
     "@react-native/eslint-config": "0.82.1",
     "@types/babel__core": "^7.20.5",

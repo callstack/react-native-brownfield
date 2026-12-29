@@ -296,6 +296,25 @@ describe('createAndroidModule', () => {
     expect(readLibraryBuildGradle(androidDir)).not.toContain('targetSdk');
   });
 
+  it('sets the Kotlin JVM target with the compilerOptions DSL (Kotlin 2.3 rejects kotlinOptions.jvmTarget)', () => {
+    const androidDir = createAndroidDir();
+
+    createAndroidModule({
+      androidDir,
+      config: createConfig(),
+      rnVersion: '0.89.1',
+      templateVariant: 'vanilla',
+    });
+
+    // RN 0.89 apps use Kotlin 2.3.21, where `kotlinOptions { jvmTarget = "17" }`
+    // fails the build with "'var jvmTarget: String' is deprecated".
+    const buildGradle = readLibraryBuildGradle(androidDir);
+    expect(buildGradle).toContain(
+      'jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)'
+    );
+    expect(buildGradle).not.toContain('kotlinOptions');
+  });
+
   it('still emits targetSdk on the Expo variant when no Expo SDK major is given', () => {
     const androidDir = createAndroidDir();
 

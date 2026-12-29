@@ -101,8 +101,7 @@
   },
   "dependencies": {
     "@callstack/brownfield-cli": "workspace:^",
-    "@react-native-community/cli-config": "^20.0.0",
-    "@react-native-community/cli-types": "^20.0.0",
+    "@react-native-community/cli-types": "^21.1.2",
     "xcode": "^3.0.1"
   },
   "devDependencies": {

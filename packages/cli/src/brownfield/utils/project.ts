@@ -7,19 +7,12 @@ import type {
 } from '@react-native-community/cli-types';
 import type { PackageAarFlags } from '@rock-js/platform-android';
 
-import cliConfigImport from '@react-native-community/cli-config';
-
+import { loadCommunityCliConfig } from '../../communityCliConfig.js';
 import { findProjectRoot, makeRelativeProjectConfigPaths } from './paths.js';
 import {
   getConfig,
   type ProjectConfig as ExpoProjectConfig,
 } from '@expo/config';
-
-const cliConfig: typeof cliConfigImport =
-  typeof cliConfigImport === 'function'
-    ? cliConfigImport
-    : // @ts-expect-error: interop default
-      cliConfigImport.default;
 
 function hasExpoAppConfig(projectRoot: string): boolean {
   return (
@@ -232,7 +225,7 @@ export function getUserConfig({
   platform: 'ios' | 'android';
 }): UserConfig {
   // resolve the config using RNC CLI
-  const userConfig = cliConfig({
+  const userConfig = loadCommunityCliConfig({
     projectRoot,
     selectedPlatform: platform,
   });

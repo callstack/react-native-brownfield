@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import type { ModProps, XcodeProject } from '@expo/config-plugins';
 import type { UserConfig } from '@react-native-community/cli-types';
-import cliConfigImport from '@react-native-community/cli-config';
+import { loadCommunityCliConfig } from '@callstack/brownfield-cli/community-cli-config';
 import xcode from 'xcode';
 
 import { Logger } from '../expo-config-plugin/logging';
@@ -34,16 +34,6 @@ import {
   addBrownfieldPackageScripts,
   writeBrownfieldFileConfig,
 } from './projectFiles';
-
-// ESM/CJS interop shim: `@react-native-community/cli-config` ships CJS whose
-// default export is the function itself, but depending on how this module is
-// loaded (bundler/ESM interop) the import may be the module namespace object
-// with the function on `.default`. Unwrap to the callable either way —
-// do not remove, otherwise the scaffold crashes with "cliConfig is not a function".
-const cliConfig: typeof cliConfigImport =
-  typeof cliConfigImport === 'function'
-    ? cliConfigImport
-    : (cliConfigImport as any).default;
 
 export type BrownfieldScaffoldOptions = {
   /**
@@ -86,7 +76,7 @@ function findProjectRoot(startDir: string): string {
 function resolveUserConfig(projectRoot: string): UserConfig {
   // Do not pass selectedPlatform: it restricts detection to a single platform
   // and would leave project.android undefined.
-  return cliConfig({
+  return loadCommunityCliConfig({
     projectRoot,
   }) as UserConfig;
 }
@@ -312,6 +302,10 @@ export async function scaffoldBrownfieldInRncCliProject(
       androidDir,
       config: resolvedAndroidConfig,
       rnVersion,
+      // Lets the Hermes coordinate be read from react-native's
+      // sdks/hermes-engine/version.properties (RN 0.84+ publishes Hermes as
+      // com.facebook.hermes:hermes-android).
+      projectRoot,
       // 'vanilla' = non-Expo host (same axis as `useExpoHost: false` below).
       templateVariant: 'vanilla',
     });
