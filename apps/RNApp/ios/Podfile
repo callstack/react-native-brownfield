@@ -23,6 +23,12 @@ target 'RNApp' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # React Native 0.89 (facebook/react-native#60880) makes every pod that uses
+  # install_modules_dependencies depend on React-FabricImage, which defines no module. Building RN
+  # from source with static libraries (E2E) then fails pod install for Swift pods. Remove this once
+  # React Native defines a module for React-FabricImage.
+  pod 'React-FabricImage', :path => "#{config[:reactNativePath]}/ReactCommon", :modular_headers => true
+
   target 'BrownfieldLib' do
     inherit! :complete
   end
