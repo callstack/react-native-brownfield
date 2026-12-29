@@ -137,6 +137,65 @@ describe('emitExpoSupportXcframeworks', () => {
     expect(childProcess.execFileSync).toHaveBeenCalled();
   });
 
+  it('copies libdav1d.xcframework when expo-image bundles it (Expo SDK 58.1+)', () => {
+    vi.mocked(projectUtils.isExpoProject).mockReturnValue(true);
+    vi.mocked(projectUtils.getExpoSdkMajor).mockReturnValue(58);
+
+    createAllRequiredExpoSupportXcframeworks(projectRoot);
+    createSignedMockXcframework(
+      path.join(projectRoot, 'ios', 'Pods', 'ExpoImage'),
+      'libdav1d'
+    );
+
+    expect(emitExpoSupportXcframeworks({ projectRoot, packageDir })).toBe(true);
+
+    const copiedFrameworkDir = path.join(
+      packageDir,
+      'libdav1d.xcframework',
+      'ios-arm64_x86_64-simulator',
+      'libdav1d.framework'
+    );
+    expect(fs.existsSync(path.join(copiedFrameworkDir, 'libdav1d'))).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(copiedFrameworkDir, '_CodeSignature', 'CodeResources')
+      )
+    ).toBe(false);
+    expect(childProcess.execFileSync).toHaveBeenCalledWith(
+      'codesign',
+      ['--remove-signature', path.join(copiedFrameworkDir, 'libdav1d')],
+      expect.objectContaining({ stdio: 'pipe' })
+    );
+  });
+
+  it('skips libdav1d.xcframework without failing when expo-image does not bundle it', () => {
+    vi.mocked(projectUtils.isExpoProject).mockReturnValue(true);
+    vi.mocked(projectUtils.getExpoSdkMajor).mockReturnValue(57);
+
+    createAllRequiredExpoSupportXcframeworks(projectRoot);
+    const onDegradeToSource = vi.fn();
+
+    for (const usePrebuiltExpoExplicit of [true, false]) {
+      expect(
+        emitExpoSupportXcframeworks({
+          projectRoot,
+          packageDir,
+          usePrebuiltExpo: true,
+          usePrebuiltExpoExplicit,
+          onDegradeToSource,
+        })
+      ).toBe(true);
+    }
+
+    expect(onDegradeToSource).not.toHaveBeenCalled();
+    expect(fs.existsSync(path.join(packageDir, 'libdav1d.xcframework'))).toBe(
+      false
+    );
+    expect(fs.existsSync(path.join(packageDir, 'libavif.xcframework'))).toBe(
+      true
+    );
+  });
+
   it('copies symlinked XCFrameworks as real directories and leaves the link target untouched', () => {
     vi.mocked(projectUtils.isExpoProject).mockReturnValue(true);
     vi.mocked(projectUtils.getExpoSdkMajor).mockReturnValue(56);

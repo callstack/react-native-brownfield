@@ -144,6 +144,24 @@ describe('createLocalSpmPackage', () => {
     expect(manifest).toContain('path: "./spm-artifacts/ExpoFont.xcframework"');
   });
 
+  it('includes libdav1d as a binary target and never picks it as the app framework', () => {
+    createXcframework(tempDir, 'BrownfieldLib');
+    createXcframework(tempDir, 'hermesvm');
+    createXcframework(tempDir, 'ReactBrownfield');
+    createXcframework(tempDir, 'libavif');
+    createXcframework(tempDir, 'libdav1d');
+
+    const result = createLocalSpmPackage({
+      packageDir: tempDir,
+    });
+
+    const manifest = fs.readFileSync(result.packageManifestPath, 'utf8');
+
+    expect(manifest).toContain('library(name: "BrownfieldLib"');
+    expect(manifest).toContain('binaryTarget(name: "libdav1d"');
+    expect(manifest).toContain('path: "./spm-artifacts/libdav1d.xcframework"');
+  });
+
   it('limits Expo support XCFrameworks to ExpoModulesJSI when prebuilt Expo is disabled', () => {
     createXcframework(tempDir, 'BrownfieldLib');
     createXcframework(tempDir, 'hermesvm');

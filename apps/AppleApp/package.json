@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:example:ios-consumer:expo": "yarn build:example:ios-consumer:expo57",
+    "build:example:ios-consumer:expo": "yarn build:example:ios-consumer:expo58",
     "build:example:ios-consumer:expo57": "node prepareXCFrameworks.js --appName ExpoApp57 && yarn internal::build::common -scheme \"Brownfield Apple App Expo 57\" -configuration Release",
     "build:example:ios-consumer:expo58": "node prepareXCFrameworks.js --appName ExpoApp58 && yarn internal::build::common -scheme \"Brownfield Apple App Expo 58\" -configuration Release",
     "build:example:ios-consumer:expopreview": "node prepareXCFrameworks.js --appName ExpoAppPreview && yarn internal::build::common -scheme \"Brownfield Apple App Expo Preview\" -configuration Release",

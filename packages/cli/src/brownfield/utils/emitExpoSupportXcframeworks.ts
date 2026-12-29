@@ -27,6 +27,13 @@ const SWIFT_SUPPORT_XCFRAMEWORK_NAMES = [
   'libavif',
 ] as const;
 
+/**
+ * Swift support XCFrameworks that only some expo-image versions bundle
+ * (expo-image 58.0.19+ links libavif against a separate libdav1d). Copied when
+ * present, skipped otherwise.
+ */
+export const OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES = ['libdav1d'] as const;
+
 export const EXPO_SUPPORT_XCFRAMEWORK_NAMES = [
   'ExpoModulesJSI',
   'ExpoFileSystem',
@@ -43,12 +50,16 @@ export const ALL_EXPO_SUPPORT_XCFRAMEWORK_NAMES = [
 
 export function getExpoSupportXcframeworkNames(usePrebuiltExpo: boolean) {
   return usePrebuiltExpo
-    ? ALL_EXPO_SUPPORT_XCFRAMEWORK_NAMES
+    ? [
+        ...ALL_EXPO_SUPPORT_XCFRAMEWORK_NAMES,
+        ...OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES,
+      ]
     : (['ExpoModulesJSI'] as const);
 }
 
 type SwiftSupportXcframeworkName =
-  (typeof SWIFT_SUPPORT_XCFRAMEWORK_NAMES)[number];
+  | (typeof SWIFT_SUPPORT_XCFRAMEWORK_NAMES)[number]
+  | (typeof OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES)[number];
 
 type ExpoSupportXcframeworkName =
   (typeof EXPO_SUPPORT_XCFRAMEWORK_NAMES)[number];
@@ -68,7 +79,12 @@ function resolveExpoFrameworkSourcePath(
     );
   }
 
-  if (SWIFT_SUPPORT_XCFRAMEWORK_NAMES.includes(frameworkName as SwiftSupportXcframeworkName)) {
+  if (
+    [
+      ...SWIFT_SUPPORT_XCFRAMEWORK_NAMES,
+      ...OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES,
+    ].includes(frameworkName as SwiftSupportXcframeworkName)
+  ) {
     return path.join(
       projectRoot,
       'ios',
@@ -152,6 +168,13 @@ export function emitExpoSupportXcframeworks({
       frameworkName
     );
     if (!fs.existsSync(sourcePath)) {
+      if (
+        OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES.includes(
+          frameworkName as (typeof OPTIONAL_SWIFT_SUPPORT_XCFRAMEWORK_NAMES)[number]
+        )
+      ) {
+        continue;
+      }
       throw new RockError(
         `Expected Expo SDK ${MIN_EXPO_SDK_MAJOR_FOR_PREBUILT_EXPO}+ XCFramework not found: ${frameworkName}.xcframework at ${path.relative(projectRoot, sourcePath)}. ${getPrebuiltExpoRemedy(projectRoot)}`
       );

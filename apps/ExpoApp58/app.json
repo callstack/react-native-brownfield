@@ -40,7 +40,8 @@
       "@callstack/react-native-brownfield",
       "expo-image",
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
