@@ -1,0 +1,172 @@
+diff --git a/android/detox/build.gradle b/android/detox/build.gradle
+index 50e492041872a688acc8259be096b8c3b9faa3ce..e6fccdf36bdccf5d7d37482142bbc35e6670f547 100644
+--- a/android/detox/build.gradle
++++ b/android/detox/build.gradle
+@@ -1,5 +1,9 @@
+ apply plugin: 'com.android.library'
+-apply plugin: 'kotlin-android'
++// AGP 9 compiles Kotlin itself and rejects the kotlin-android plugin (and its kotlinOptions DSL).
++def _agpMajorVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
++if (_agpMajorVersion < 9) {
++    apply plugin: 'kotlin-android'
++}
+ apply from: '../rninfo.gradle'
+ 
+ def _kotlinMinVersion = '1.8.0'
+@@ -89,8 +93,10 @@ android {
+             targetCompatibility JavaVersion.VERSION_17
+         }
+ 
+-        kotlinOptions {
+-            jvmTarget = '17'
++        if (_agpMajorVersion < 9) {
++            kotlinOptions {
++                jvmTarget = '17'
++            }
+         }
+     } else {
+         compileOptions {
+@@ -98,8 +104,10 @@ android {
+             targetCompatibility JavaVersion.VERSION_11
+         }
+ 
+-        kotlinOptions {
+-            jvmTarget = '11'
++        if (_agpMajorVersion < 9) {
++            kotlinOptions {
++                jvmTarget = '11'
++            }
+         }
+     }
+ }
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt b/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt
+index f11b90588faf650a9f1a2906f86116c3facc2e52..c95cd6ac56fabfca52b3b5a7e2fe93bbe50b4a62 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/ReactApplicationExt.kt
+@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
+ import com.facebook.react.ReactApplication
+ import com.facebook.react.ReactInstanceManager
+ import com.facebook.react.bridge.ReactContext
+-import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint
+ 
+ 
+ fun ReactApplication.getInstanceManagerSafe(): ReactInstanceManager {
+@@ -28,7 +27,19 @@ fun ReactApplication.getCurrentReactContextSafe(): ReactContext {
+ 
+ /**
+  * A method to check if Fabric is enabled in the React Native application.
++ * On New Architecture-only versions (RN 0.84+) this short-circuits without
++ * reading DefaultNewArchitectureEntryPoint.fabricEnabled, which React Native
++ * 0.89 removed; the field is read reflectively so this still compiles against
++ * versions where it does not exist.
+  */
+ fun isFabricEnabled(): Boolean {
+-    return DefaultNewArchitectureEntryPoint.fabricEnabled
++    if (ReactNativeInfo.isNewArchitectureOnlyVersion()) {
++        return true
++    }
++    return try {
++        val clazz = Class.forName("com.facebook.react.defaults.DefaultNewArchitectureEntryPoint")
++        clazz.getDeclaredField("fabricEnabled").getBoolean(null)
++    } catch (e: Throwable) {
++        true
++    }
+ }
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+index 5eccc44ff45815e065f3d5aa2a8a4cf9cd2967e7..21e63b44e8d282412b9dc13fab08784151e09ef2 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+@@ -23,8 +23,17 @@ class AnimatedModuleIdlingResource(private val reactContext: ReactContext) : Det
+     override fun checkIdle(): Boolean {
+         val animatedModule = getAnimatedModule()
+         if (animatedModule == null) {
++            // On RN 0.89 the animated module no longer resolves through
++            // getNativeModule(Class) — it lives behind the turbo/C++ boundary
++            // with no espresso-visible queue. Reporting busy here (the old
++            // behavior) makes espresso permanently un-idle and hangs every
++            // launchApp; the log line always said "idle" — now the code
++            // agrees. Synchronization cost: tests no longer wait on RN-side
++            // animation completion, which the module-less architecture makes
++            // unobservable anyway.
+             Log.w(LOG_TAG, "AnimatedModule is idle because the native-module is not available")
+-            return false
++            notifyIdle()
++            return true
+         }
+ 
+         if (animatedModule.hasActiveAnimations()) {
+diff --git a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt
+index 462908c3427599bb06bf04ca2d4662d320519ff4..5ef8fdfdd0ffba273389b511b620c6afed12033f 100644
+--- a/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt
++++ b/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/TimersIdlingResource.kt
+@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
+ import android.view.Choreographer
+ import androidx.test.espresso.IdlingResource
+ import com.facebook.react.bridge.ReactContext
+-import com.facebook.react.modules.core.TimingModule
+ import com.wix.detox.reactnative.idlingresources.DetoxIdlingResource
+ 
+ const val BUSY_WINDOW_THRESHOLD: Long = 1500L
+@@ -14,7 +13,19 @@ class TimersIdlingResource @JvmOverloads constructor(
+     private val getChoreographer: () -> Choreographer = { Choreographer.getInstance() }
+ ) : DetoxIdlingResource(), Choreographer.FrameCallback {
+ 
+-    private val timingModule: TimingModule = reactContext.getNativeModule(TimingModule::class.java)!!
++    // TimingModule was removed in React Native 0.89 (New Architecture-only);
++    // both the module lookup and its method are reflective so this legacy
++    // resource still compiles against versions where the class is absent.
++    // It is only ever instantiated by the old-architecture factory strategy.
++    private val timingModule: Any? = try {
++        val clazz = Class.forName("com.facebook.react.modules.core.TimingModule")
++        val getter = reactContext.javaClass.methods.firstOrNull { method ->
++            method.name == "getNativeModule" && method.parameterTypes.contentEquals(arrayOf(Class::class.java))
++        }
++        getter?.invoke(reactContext, clazz)
++    } catch (e: Throwable) {
++        null
++    }
+ 
+     override fun getName(): String = this.javaClass.name
+     override fun getDebugName(): String = "timers"
+@@ -30,9 +41,17 @@ class TimersIdlingResource @JvmOverloads constructor(
+         getChoreographer().removeFrameCallback(this)
+     }
+ 
++    private fun hasActiveTimersInRange(module: Any): Boolean = try {
++        val method = module.javaClass.getMethod("hasActiveTimersInRange", Long::class.javaPrimitiveType)
++        method.invoke(module, BUSY_WINDOW_THRESHOLD) as? Boolean ?: false
++    } catch (e: Throwable) {
++        false
++    }
++
+     @SuppressLint("VisibleForTests")
+     override fun checkIdle(): Boolean {
+-        val isIdle = !timingModule.hasActiveTimersInRange(BUSY_WINDOW_THRESHOLD)
++        val module = timingModule
++        val isIdle = module == null || !hasActiveTimersInRange(module)
+ 
+         if (isIdle) {
+             notifyIdle()
+diff --git a/android/rninfo.gradle b/android/rninfo.gradle
+index 4b45dd9cee368dd7d2e53b8e0856ef5262889ca6..d710ed4cd037d2b7edda47e8ef3ad9c792ee9185 100644
+--- a/android/rninfo.gradle
++++ b/android/rninfo.gradle
+@@ -28,7 +28,17 @@ def getMajorVersionInternal = { semanticVersion ->
+     return rnVersionMajor
+ }
+ 
+-def rnVersion = getRNVersion(getRNPackageJsonDir())
++// Lets a host build without node_modules/react-native (e.g. a native app consuming an AAR) set the
++// React Native version Detox compiles against: rootProject.ext.detoxReactNativeVersion = '0.89.1'.
++def getRNVersionOverride = { ->
++    try {
++        return rootProject.ext.has('detoxReactNativeVersion') ? rootProject.ext.detoxReactNativeVersion : null
++    } catch (ignored) {
++        return null
++    }
++}
++
++def rnVersion = getRNVersionOverride() ?: getRNVersion(getRNPackageJsonDir())
+ def rnMajorVer = getMajorVersionInternal(rnVersion)
+ println "RNInfo: detected React Native version: $rnVersion (major=$rnMajorVer)"
+ 

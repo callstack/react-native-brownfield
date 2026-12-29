@@ -27,6 +27,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testBuildType = System.getProperty("testBuildType", "debug")
         missingDimensionStrategy("env", "dev")
+        // Temporary: Detox built from source (wix/Detox#4999, see settings.gradle.kts).
+        missingDimensionStrategy("detox", "full")
     }
 
     flavorDimensions += "app"
@@ -90,7 +92,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation("com.wix:detox:+")
+    // Temporary: Detox built from source (wix/Detox#4999, see settings.gradle.kts).
+    androidTestImplementation(project(":detox"))
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     // Compose ↔ Espresso bridge (ComposeIdlingResource / EspressoLink) for Detox.

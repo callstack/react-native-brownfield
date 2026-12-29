@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@callstack/brownfield-example-shared-tests": "workspace:^",
-    "detox": "^20.27.0",
+    "detox": "patch:detox@npm%3A20.51.1#~/.yarn/patches/detox-npm-20.51.1-f15c81f856.patch",
     "jest": "^29.7.0"
   }
 }

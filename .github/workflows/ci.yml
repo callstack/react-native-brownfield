@@ -58,6 +58,7 @@ jobs:
             androidapp:
               - 'apps/AndroidApp/**'
               - 'apps/brownfield-example-shared-tests/**'
+              - '.yarn/patches/detox-*.patch'
             appleapp:
               - 'apps/AppleApp/**'
               - 'apps/brownfield-example-shared-tests/**'
