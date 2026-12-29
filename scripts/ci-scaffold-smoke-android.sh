@@ -49,6 +49,10 @@ PLUGIN_VERSION="$(sed -nE "s/^export const BROWNFIELD_PLUGIN_VERSION = '([^']+)'
   "$REPO_ROOT/packages/react-native-brownfield/src/expo-config-plugin/android/utils/constants.ts")"
 test -n "$PLUGIN_VERSION" || { echo "could not read BROWNFIELD_PLUGIN_VERSION"; exit 1; }
 test -f "$GRADLE_DIR/brownfieldlib/build.gradle.kts" || { echo "missing brownfieldlib/build.gradle.kts"; exit 1; }
+# RN 0.84+ publishes Hermes as com.facebook.hermes:hermes-android; the old
+# com.facebook.react:hermes-android coordinate does not exist there, and a
+# native host without the RN Gradle plugin resolves the AAR's POM as written.
+grep -q "com.facebook.hermes:hermes-android:" "$GRADLE_DIR/brownfieldlib/build.gradle.kts" || { echo "brownfieldlib lacks the com.facebook.hermes:hermes-android coordinate"; exit 1; }
 test -f brownfield.config.json || { echo "missing brownfield.config.json"; exit 1; }
 grep -qF "brownfield-gradle-plugin:$PLUGIN_VERSION" "$GRADLE_DIR/build.gradle" || { echo "root build.gradle lacks the Brownfield Gradle plugin classpath for $PLUGIN_VERSION"; exit 1; }
 grep -q "include ':brownfieldlib'" "$GRADLE_DIR/settings.gradle" || { echo "settings.gradle lacks ':brownfieldlib'"; exit 1; }

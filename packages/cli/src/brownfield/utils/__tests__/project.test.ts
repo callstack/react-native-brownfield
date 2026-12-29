@@ -4,9 +4,11 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { createCommunityCliFixture } from '../../../__tests__/fixtures/communityCliFixture.js';
 import {
   getExpoConfigIfIsExpo,
   getExpoIosUsePrecompiledModules,
+  getUserConfig,
 } from '../project.js';
 
 function createTempExpoProject(): string {
@@ -165,5 +167,31 @@ describe('getExpoIosUsePrecompiledModules', () => {
     expect(() =>
       getExpoIosUsePrecompiledModules(tempDir as string)
     ).not.toThrow();
+  });
+});
+
+describe('getUserConfig', () => {
+  let tempDir: string | null = null;
+
+  afterEach(() => {
+    if (tempDir) {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+      tempDir = null;
+    }
+  });
+
+  it('finds the android and ios projects of a React Native 0.89 app', () => {
+    tempDir = createCommunityCliFixture({
+      reactNativeDeclaresPlatforms: false,
+    });
+
+    expect(
+      getUserConfig({ projectRoot: tempDir, platform: 'android' }).project
+        .android?.packageName
+    ).toBe('com.fixtureapp');
+    expect(
+      getUserConfig({ projectRoot: tempDir, platform: 'ios' }).project.ios
+        ?.xcodeProject?.name
+    ).toBe('FixtureApp.xcodeproj');
   });
 });
