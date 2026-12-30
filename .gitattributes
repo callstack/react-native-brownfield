@@ -1,0 +1,2 @@
+# Yarn hashes patch files byte for byte, so keep them LF on every OS.
+.yarn/patches/*.patch text eol=lf

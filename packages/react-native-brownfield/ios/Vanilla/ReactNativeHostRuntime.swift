@@ -12,10 +12,6 @@ class ReactNativeBrownfieldDelegate: RCTDefaultReactNativeFactoryDelegate {
   var bundleURLOverride: (() -> URL?)? = nil
   // MARK: - RCTReactNativeFactoryDelegate Methods
 
-  override func sourceURL(for bridge: RCTBridge) -> URL? {
-    return bundleURL()
-  }
-
   public override func bundleURL() -> URL? {
     do {
       #if DEBUG

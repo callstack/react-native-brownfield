@@ -157,7 +157,13 @@ if [[ "${TEST_ONLY}" == "false" && "${REBUILD_ONLY}" != "true" ]]; then
   (cd "${RN_PROJECT_PATH}" && yarn brownfield:package:android && yarn brownfield:publish:android)
 
   echo "==> Verify embedded JS bundle in release AAR (Metro not required)"
-  AAR_PATH="${HOME}/.m2/repository/${RN_MAVEN_PATH}/0.0.1-SNAPSHOT/brownfieldlib-0.0.1-SNAPSHOT-release.aar"
+  # Same mapping as CI (androidapp-road-test "Resolve AAR variants"): RNApp publishes flavored AARs.
+  if [[ "${VARIANT}" == "vanilla" ]]; then
+    AAR_RELEASE_VARIANT="devRelease"
+  else
+    AAR_RELEASE_VARIANT="release"
+  fi
+  AAR_PATH="${HOME}/.m2/repository/${RN_MAVEN_PATH}/0.0.1-SNAPSHOT/brownfieldlib-0.0.1-SNAPSHOT-${AAR_RELEASE_VARIANT}.aar"
   TMP_DIR="$(mktemp -d)"
   trap 'rm -rf "${TMP_DIR}"' EXIT
   unzip -q "${AAR_PATH}" -d "${TMP_DIR}"
