@@ -1,5 +1,12 @@
 # @callstack/create-react-native-brownfield
 
+## 6.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`8253850`](https://github.com/callstack/react-native-brownfield/commit/8253850848b893e1f3f9f2742feef27880dff282), [`b972ede`](https://github.com/callstack/react-native-brownfield/commit/b972ede336e5913639ccd7f24c22879674cdca42), [`3b708ff`](https://github.com/callstack/react-native-brownfield/commit/3b708ff374e5853670b1615cce5facd5ac7cd85f)]:
+  - @callstack/react-native-brownfield@6.2.1
+
 ## 6.2.0
 
 ### Patch Changes
