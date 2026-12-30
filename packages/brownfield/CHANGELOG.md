@@ -1,5 +1,12 @@
 # brownfield
 
+## 6.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`b42f77b`](https://github.com/callstack/react-native-brownfield/commit/b42f77b5512df2226b5b9fc8457bd17d79d493cf), [`3003b62`](https://github.com/callstack/react-native-brownfield/commit/3003b6271010006e53646755ca07ebb80c358de8), [`b972ede`](https://github.com/callstack/react-native-brownfield/commit/b972ede336e5913639ccd7f24c22879674cdca42), [`3b708ff`](https://github.com/callstack/react-native-brownfield/commit/3b708ff374e5853670b1615cce5facd5ac7cd85f)]:
+  - @callstack/brownfield-cli@6.2.1
+
 ## 6.2.0
 
 ### Patch Changes

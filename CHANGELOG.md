@@ -2,6 +2,26 @@
 
 _History prior to 3.7.0 is available in the per-package CHANGELOG files._
 
+## 6.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`b42f77b`](https://github.com/callstack/react-native-brownfield/commit/b42f77b5512df2226b5b9fc8457bd17d79d493cf), [`3003b62`](https://github.com/callstack/react-native-brownfield/commit/3003b6271010006e53646755ca07ebb80c358de8), [`b972ede`](https://github.com/callstack/react-native-brownfield/commit/b972ede336e5913639ccd7f24c22879674cdca42), [`3b708ff`](https://github.com/callstack/react-native-brownfield/commit/3b708ff374e5853670b1615cce5facd5ac7cd85f)]:
+  - @callstack/brownfield-cli@6.2.1
+
+- [#542](https://github.com/callstack/react-native-brownfield/pull/542) [`b42f77b`](https://github.com/callstack/react-native-brownfield/commit/b42f77b5512df2226b5b9fc8457bd17d79d493cf) Thanks [@tomaszwlodarczyk-cmd](https://github.com/tomaszwlodarczyk-cmd)! - Ship `libdav1d.xcframework` with the prebuilt Expo support XCFrameworks when expo-image bundles it (Expo SDK 58.1 and later). Without it, the host app crashed at launch with `Library not loaded: @rpath/libdav1d.framework/libdav1d`. Older expo-image versions that do not bundle it are unaffected.
+
+- [#338](https://github.com/callstack/react-native-brownfield/pull/338) [`3003b62`](https://github.com/callstack/react-native-brownfield/commit/3003b6271010006e53646755ca07ebb80c358de8) Thanks [@Juozas-Petkelis](https://github.com/Juozas-Petkelis)! - The navigation codegen no longer adds an extra blank line after the imports in the generated `index.ts`, which made the file fail Prettier.
+
+- [#541](https://github.com/callstack/react-native-brownfield/pull/541) [`b972ede`](https://github.com/callstack/react-native-brownfield/commit/b972ede336e5913639ccd7f24c22879674cdca42) Thanks [@tomaszwlodarczyk-cmd](https://github.com/tomaszwlodarczyk-cmd)! - Support React Native 0.89: seed the core iOS and Android platforms when loading the Community CLI config, because react-native no longer ships react-native.config.js. The scaffold now emits the com.facebook.hermes:hermes-android coordinate for React Native 0.84 and newer, the Hermes version is read from react-native also when it is hoisted to a monorepo root, and the generated Android packaging module sets the Kotlin JVM target with the compilerOptions DSL, because Kotlin 2.3 (React Native 0.89) rejects kotlinOptions.jvmTarget.
+
+- [#526](https://github.com/callstack/react-native-brownfield/pull/526) [`3b708ff`](https://github.com/callstack/react-native-brownfield/commit/3b708ff374e5853670b1615cce5facd5ac7cd85f) Thanks [@hurali97](https://github.com/hurali97)! - fix: dependencies versions and vulnerabilities
+
+- Updated dependencies [[`8253850`](https://github.com/callstack/react-native-brownfield/commit/8253850848b893e1f3f9f2742feef27880dff282), [`b972ede`](https://github.com/callstack/react-native-brownfield/commit/b972ede336e5913639ccd7f24c22879674cdca42), [`3b708ff`](https://github.com/callstack/react-native-brownfield/commit/3b708ff374e5853670b1615cce5facd5ac7cd85f)]:
+  - @callstack/react-native-brownfield@6.2.1
+
+- [#544](https://github.com/callstack/react-native-brownfield/pull/544) [`8253850`](https://github.com/callstack/react-native-brownfield/commit/8253850848b893e1f3f9f2742feef27880dff282) Thanks [@tomaszwlodarczyk-cmd](https://github.com/tomaszwlodarczyk-cmd)! - Fix the iOS build of the React Native (non-Expo) host on React Native 0.89 by removing the `sourceURL(for:)` override that React Native 0.89 dropped from `RCTDefaultReactNativeFactoryDelegate`. On React Native 0.82 and newer (New Architecture only) the factory loads the bundle from `bundleURL()`, so nothing changes there. The iOS host no longer supports React Native 0.81 or older with the legacy architecture.
+
 ## 6.2.0
 
 ### Minor Changes

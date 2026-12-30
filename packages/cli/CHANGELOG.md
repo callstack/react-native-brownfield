@@ -1,5 +1,17 @@
 # @callstack/brownfield-cli
 
+## 6.2.1
+
+### Patch Changes
+
+- [#542](https://github.com/callstack/react-native-brownfield/pull/542) [`b42f77b`](https://github.com/callstack/react-native-brownfield/commit/b42f77b5512df2226b5b9fc8457bd17d79d493cf) Thanks [@tomaszwlodarczyk-cmd](https://github.com/tomaszwlodarczyk-cmd)! - Ship `libdav1d.xcframework` with the prebuilt Expo support XCFrameworks when expo-image bundles it (Expo SDK 58.1 and later). Without it, the host app crashed at launch with `Library not loaded: @rpath/libdav1d.framework/libdav1d`. Older expo-image versions that do not bundle it are unaffected.
+
+- [#338](https://github.com/callstack/react-native-brownfield/pull/338) [`3003b62`](https://github.com/callstack/react-native-brownfield/commit/3003b6271010006e53646755ca07ebb80c358de8) Thanks [@Juozas-Petkelis](https://github.com/Juozas-Petkelis)! - The navigation codegen no longer adds an extra blank line after the imports in the generated `index.ts`, which made the file fail Prettier.
+
+- [#541](https://github.com/callstack/react-native-brownfield/pull/541) [`b972ede`](https://github.com/callstack/react-native-brownfield/commit/b972ede336e5913639ccd7f24c22879674cdca42) Thanks [@tomaszwlodarczyk-cmd](https://github.com/tomaszwlodarczyk-cmd)! - Support React Native 0.89: seed the core iOS and Android platforms when loading the Community CLI config, because react-native no longer ships react-native.config.js. The scaffold now emits the com.facebook.hermes:hermes-android coordinate for React Native 0.84 and newer, the Hermes version is read from react-native also when it is hoisted to a monorepo root, and the generated Android packaging module sets the Kotlin JVM target with the compilerOptions DSL, because Kotlin 2.3 (React Native 0.89) rejects kotlinOptions.jvmTarget.
+
+- [#526](https://github.com/callstack/react-native-brownfield/pull/526) [`3b708ff`](https://github.com/callstack/react-native-brownfield/commit/3b708ff374e5853670b1615cce5facd5ac7cd85f) Thanks [@hurali97](https://github.com/hurali97)! - fix: dependencies versions and vulnerabilities
+
 ## 6.2.0
 
 ### Minor Changes
